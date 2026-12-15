@@ -1,43 +1,146 @@
 @import "tailwindcss";
 
 /*
- * Look B · Garden Fresh tokens, taken from the Figma file.
- * Use them as Tailwind classes: bg-ink, text-olive, bg-sage, text-butter, etc.
+ * Look B · Garden Fresh tokens, from the Figma palette notes (node 17:452).
+ * Use them as Tailwind classes: bg-wash, text-leaf, bg-haldi, text-bougainvillea …
  */
 @theme {
-  --color-ink: #1f2e1b; /* headings, body text, dark buttons, footer */
-  --color-olive: #3e4a2c;
-  --color-sage: #c7d1b5; /* facts tile, footer wordmark */
-  --color-sage-light: #d3dbc3; /* photo placeholders */
-  --color-cream: #eef1e6; /* page background (TODO: confirm exact value in Figma) */
-  --color-butter: #f3d98b; /* accent on dark backgrounds */
+  --color-wash: #eef1e6; /* page background (sage wash) */
+  --color-sage: #c7d1b5;
+  --color-olive: #55652f;
+  --color-leaf: #1f2e1b; /* text, dark buttons, dark sections */
+  --color-haldi: #f3d98b; /* primary CTA, badge, review card */
+  --color-bougainvillea: #b83a6b; /* the one accent: stars, pin, Instagram */
   --color-whatsapp: #25d366;
+  --color-placeholder: #d3dbc3; /* empty photo slots only */
+  --color-placeholder-ink: #3e4a2c;
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
+  --radius-hero: 40px;
+  --radius-hero-sm: 28px; /* hero and enquiry card on phones */
+  --radius-panel: 32px; /* map */
   --radius-tile: 24px;
   --radius-card: 20px;
-  --radius-field: 14px;
+  --radius-field: 12px;
+  --radius-button: 14px; /* form submit */
+
+  --animate-hero-rise: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  --ease-garden: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Type roles. Fraunces in the design uses SOFT 0, WONK 1. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+@utility type-hero {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  @variant md {
+    font-size: 80px;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+  @variant xl {
+    font-size: 104px;
+  }
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  @variant md {
+    font-size: 60px;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility type-quote {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  @variant md {
+    font-size: 54px;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility type-body {
+  font-size: 16px;
+  line-height: 1.6;
+  @variant md {
+    font-size: 18px;
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* phone sticky header */
+  @variant lg {
+    scroll-padding-top: 0; /* sections' own 128px top padding clears the floating pill */
+  }
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-wash);
+  color: var(--color-leaf);
   font-family: var(--font-sans);
 }
 
-/* Fraunces in the design uses SOFT 0, WONK 1 */
-.font-display {
-  font-variation-settings: "SOFT" 0, "WONK" 1;
+:focus-visible {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-haldi);
+}
+
+/* Hide scrollbars on swipe rows, keep them scrollable */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.on-dark .on-light :focus-visible {
+  outline-color: var(--color-leaf);
 }

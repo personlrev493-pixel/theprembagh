@@ -1,7 +1,7 @@
-import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/icons";
 
-/** Desktop-only fixed WhatsApp button, bottom right (Figma 16:550). Mobile uses the bottom bar. */
+/** Tablet and desktop: fixed WhatsApp bubble, bottom right (Figma 16:550). Phones use the bottom bar. */
 export function FloatingWhatsApp() {
   return (
     <a
@@ -9,9 +9,9 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-10 bottom-10 z-40 hidden size-16 place-items-center rounded-full bg-whatsapp text-ink shadow-lg transition-transform hover:scale-105 md:grid"
+      className="fixed right-10 bottom-10 z-40 hidden size-16 place-items-center rounded-full bg-whatsapp text-leaf shadow-[0_10px_30px_-8px] shadow-leaf/40 transition-transform duration-200 hover:scale-105 md:grid"
     >
-      <MessageCircle size={30} />
+      <WhatsAppIcon size={30} />
     </a>
   );
 }

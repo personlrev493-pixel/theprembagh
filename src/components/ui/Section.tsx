@@ -1,31 +1,49 @@
 import clsx from "clsx";
 
-/** Page section with the Figma desktop rhythm: 1200px content, 128px vertical padding. */
+const tones = {
+  wash: "",
+  white: "bg-white",
+  leaf: "on-dark bg-leaf text-white",
+} as const;
+
+/** Page section: 1200px content, 128px vertical padding on desktop, 64px on phones. */
 export function Section({
   id,
+  tone = "wash",
   className,
+  innerClassName,
   children,
 }: {
   id?: string;
+  tone?: keyof typeof tones;
   className?: string;
+  innerClassName?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={clsx("scroll-mt-24 px-5 py-20 md:px-10 lg:py-32", className)}>
-      <div className="mx-auto max-w-[1200px]">{children}</div>
+    <section id={id} className={clsx("px-5 py-16 md:px-10 md:py-32", tones[tone], className)}>
+      <div className={clsx("mx-auto max-w-[1200px]", innerClassName)}>{children}</div>
     </section>
   );
 }
 
-export function SectionHeading({ children, className }: { children: React.ReactNode; className?: string }) {
+export function SectionHeading({
+  children,
+  className,
+  as: Tag = "h2",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  as?: "h2" | "h3";
+}) {
+  return <Tag className={clsx("type-section max-w-[640px]", className)}>{children}</Tag>;
+}
+
+/** Heading on the left, supporting text or an action on the right, bottoms aligned (Figma section headers). */
+export function SectionHeader({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2
-      className={clsx(
-        "font-display text-[40px] font-light leading-[1.06] tracking-[-0.02em] text-ink md:text-[60px]",
-        className,
-      )}
-    >
+    <div className={clsx("flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10", className)}>
       {children}
-    </h2>
+    </div>
   );
 }
