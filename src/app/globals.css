@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Look B · Garden Fresh tokens, taken from the Figma file.
+ * Use them as Tailwind classes: bg-ink, text-olive, bg-sage, text-butter, etc.
+ */
+@theme {
+  --color-ink: #1f2e1b; /* headings, body text, dark buttons, footer */
+  --color-olive: #3e4a2c;
+  --color-sage: #c7d1b5; /* facts tile, footer wordmark */
+  --color-sage-light: #d3dbc3; /* photo placeholders */
+  --color-cream: #eef1e6; /* page background (TODO: confirm exact value in Figma) */
+  --color-butter: #f3d98b; /* accent on dark backgrounds */
+  --color-whatsapp: #25d366;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  --radius-tile: 24px;
+  --radius-card: 20px;
+  --radius-field: 14px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Fraunces in the design uses SOFT 0, WONK 1 */
+.font-display {
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
