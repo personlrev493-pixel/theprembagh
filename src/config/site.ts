@@ -25,8 +25,8 @@ export const site = {
   },
 
   instagram: {
-    // TODO: Instagram handle without the "@"
-    handle: "your.instagram.handle",
+    // Instagram handle without the "@"
+    handle: "prembagh_jaipur",
   },
 
   airbnb: {
@@ -37,9 +37,10 @@ export const site = {
   },
 
   map: {
-    // TODO: exact pin. Paste the Google Maps "Share > Embed a map" src here.
-    embedSrc: "",
-    directionsUrl: "https://www.google.com/maps/search/?api=1&query=Boraj+Jaipur+Rajasthan",
+    // Google Maps "Share > Embed a map" src, pinned on The Prem Bagh.
+    embedSrc:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28473.279089553438!2d75.52302770385488!3d26.86666084049685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c47001bf5c63d%3A0x916361440179d37a!2sThe%20Prem%20Bagh!5e0!3m2!1sen!2sin!4v1797493168134!5m2!1sen!2sin",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=The+Prem+Bagh+Boraj+Jaipur",
   },
 } as const;
 

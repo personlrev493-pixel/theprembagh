@@ -16,6 +16,7 @@ const featureIcons = [BedDouble, Tv, Snowflake];
  * 04 Rooms · tabs (Figma 16:153 desktop, 17:113 phone).
  * A tab crossfades the photo and details (250ms). The photo has its own swipe dots;
  * on phones, swiping sideways on the details changes bedroom.
+ * Tablet: photo full width, details card underneath with the features in a row.
  */
 export function Rooms() {
   const [active, setActive] = useState(0);
@@ -44,7 +45,7 @@ export function Rooms() {
                 }
               }}
               className={clsx(
-                "min-h-11 rounded-full px-[26px] py-[13px] text-base font-semibold whitespace-nowrap transition-colors duration-250 max-md:flex-1 max-md:px-2 max-md:text-[15px]",
+                "min-h-11 rounded-full px-5 py-3 text-[15px] font-semibold whitespace-nowrap transition-colors duration-250 max-md:flex-1 max-md:px-2 max-md:text-[14px] lg:px-[26px] lg:py-[13px] lg:text-base",
                 i === active ? "bg-leaf text-white" : "text-leaf hover:bg-wash",
               )}
             >
@@ -64,7 +65,7 @@ export function Rooms() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="mt-6 grid gap-5 md:mt-10 md:grid-cols-[minmax(0,760fr)_minmax(0,420fr)]"
+          className="mt-5 grid gap-4 md:mt-8 md:gap-5 lg:mt-10 lg:grid-cols-[minmax(0,760fr)_minmax(0,420fr)]"
         >
           <RoomPhotos photos={room.photos} />
           <motion.div
@@ -72,18 +73,18 @@ export function Rooms() {
               if (Math.abs(info.offset.x) < 60) return;
               setActive((active + (info.offset.x < 0 ? 1 : -1) + count) % count);
             }}
-            className="flex touch-pan-y flex-col justify-between md:rounded-tile md:bg-white md:p-10"
+            className="flex touch-pan-y flex-col justify-between md:rounded-tile md:bg-white md:p-8 lg:p-10"
           >
             <div>
-              <h3 className="font-display text-[46px] leading-none font-light max-md:hidden">{room.name}</h3>
-              <p className="text-[17px] leading-[1.6] text-leaf/75 md:mt-3.5">{room.text}</p>
+              <h3 className="font-display text-[34px] leading-none font-light max-md:hidden lg:text-[46px]">{room.name}</h3>
+              <p className="text-[15px] leading-[1.6] text-leaf/75 md:mt-3 md:text-[16px] lg:mt-3.5 lg:text-[17px]">{room.text}</p>
             </div>
-            <ul className="mt-6">
+            <ul className="mt-4 md:mt-6 md:grid md:grid-cols-3 md:gap-x-6 lg:block">
               {room.features.map((f, i) => {
                 const Icon = featureIcons[i] ?? BedDouble;
                 return (
-                  <li key={f} className="flex items-center gap-3.5 border-t border-leaf/10 py-4 text-[17px] font-medium">
-                    <Icon size={22} className="text-olive" aria-hidden /> {f}
+                  <li key={f} className="flex items-center gap-3 border-t border-leaf/10 py-3 text-[15px] font-medium lg:gap-3.5 lg:py-4 lg:text-[17px]">
+                    <Icon size={20} className="shrink-0 text-olive" aria-hidden /> {f}
                   </li>
                 );
               })}
@@ -109,12 +110,12 @@ function RoomPhotos({ photos }: { photos: readonly PhotoType[] }) {
   }, [embla, onSelect]);
 
   return (
-    <div className="relative h-[300px] overflow-hidden rounded-tile md:h-[520px]">
+    <div className="relative h-[260px] overflow-hidden rounded-tile sm:h-[340px] md:h-[440px] lg:h-[520px]">
       <div ref={emblaRef} className="h-full overflow-hidden">
         <div className="flex h-full">
           {photos.map((p) => (
             <div key={p.id} className="relative h-full min-w-0 flex-[0_0_100%]">
-              <Photo photo={p} sizes="(min-width: 768px) 760px, 100vw" />
+              <Photo photo={p} sizes="(min-width: 1024px) 760px, 100vw" />
             </div>
           ))}
         </div>

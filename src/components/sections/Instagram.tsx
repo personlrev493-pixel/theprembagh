@@ -27,7 +27,7 @@ export function Instagram() {
 
       {/* Phone */}
       <div className="mt-6 md:hidden">
-        <SwipeRow label="Instagram reels" itemClassName="w-[218px]" dots={false}>
+        <SwipeRow label="Instagram reels" itemClassName="w-[180px]" dots={false}>
           <Reel id="IG1" />
           <Reel id="IG6" />
         </SwipeRow>
@@ -40,7 +40,7 @@ export function Instagram() {
       </div>
 
       {/* Desktop */}
-      <div className="mt-10 hidden grid-cols-[300fr_532fr_300fr] gap-[34px] md:grid">
+      <div className="mt-8 hidden grid-cols-[300fr_532fr_300fr] gap-5 md:grid lg:mt-10 lg:gap-[34px]">
         <Reel id="IG1" />
         <div className="grid grid-cols-2 content-between gap-4">
           {["IG2", "IG3", "IG4", "IG5"].map((id) => (
@@ -50,7 +50,7 @@ export function Instagram() {
         <Reel id="IG6" />
       </div>
 
-      <div className="mt-10 hidden items-center justify-between md:flex">
+      <div className="mt-6 hidden items-center justify-between md:flex lg:mt-10">
         <a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 text-base font-medium text-olive hover:text-leaf">
           @{site.instagram.handle}
         </a>
@@ -80,11 +80,11 @@ function Reel({ id }: { id: string }) {
     <div className="relative aspect-[9/16] overflow-hidden rounded-card">
       <Slot id={id} label="Instagram reel (9:16)" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-leaf/70" />
-      <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold">Reel</span>
-      <span className="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white" aria-hidden>
+      <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold lg:top-4 lg:left-4 lg:px-3 lg:py-1.5 lg:text-[13px]">Reel</span>
+      <span className="absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white lg:size-14" aria-hidden>
         <Play size={22} className="fill-leaf" />
       </span>
-      <p className="absolute inset-x-5 bottom-6 text-[15px] font-medium text-white">Reel caption from Instagram</p>
+      <p className="absolute inset-x-4 bottom-4 text-[13px] font-medium text-white lg:inset-x-5 lg:bottom-6 lg:text-[15px]">Reel caption from Instagram</p>
     </div>
   );
 }

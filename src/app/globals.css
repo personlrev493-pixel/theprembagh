@@ -48,10 +48,15 @@
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 0, "WONK" 1;
   font-weight: 300;
-  font-size: 44px;
-  line-height: 1;
+  font-size: 38px;
+  line-height: 1.02;
   letter-spacing: -0.015em;
   @variant md {
+    font-size: 64px;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  @variant lg {
     font-size: 80px;
     line-height: 0.96;
     letter-spacing: -0.035em;
@@ -65,10 +70,15 @@
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 0, "WONK" 1;
   font-weight: 300;
-  font-size: 36px;
-  line-height: 1.08;
+  font-size: 30px;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   @variant md {
+    font-size: 44px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  @variant lg {
     font-size: 60px;
     line-height: 1.06;
     letter-spacing: -0.02em;
@@ -79,10 +89,15 @@
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 0, "WONK" 1;
   font-weight: 300;
-  font-size: 30px;
-  line-height: 1.22;
+  font-size: 24px;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   @variant md {
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  @variant lg {
     font-size: 54px;
     line-height: 1.18;
     letter-spacing: -0.015em;
@@ -90,9 +105,12 @@
 }
 
 @utility type-body {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
   @variant md {
+    font-size: 17px;
+  }
+  @variant lg {
     font-size: 18px;
   }
 }

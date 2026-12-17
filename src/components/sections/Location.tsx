@@ -9,13 +9,13 @@ export function Location() {
   return (
     <Section id="location">
       <div className="relative overflow-hidden rounded-tile md:h-[540px] md:rounded-panel">
-        <div className="relative h-[300px] overflow-hidden rounded-tile md:absolute md:inset-0 md:h-full md:rounded-none">
+        <div className="relative h-[260px] overflow-hidden rounded-tile md:absolute md:inset-0 md:h-full md:rounded-none">
           {site.map.embedSrc ? (
             <iframe
               src={site.map.embedSrc}
               title={`Map showing ${site.name}`}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="absolute inset-0 size-full border-0"
             />
           ) : (
@@ -26,13 +26,13 @@ export function Location() {
           )}
         </div>
 
-        <div className="mt-3 rounded-tile bg-white p-6 md:absolute md:top-10 md:left-10 md:mt-0 md:w-[440px] md:p-10">
-          <h2 className="font-display text-[32px] leading-[1.12] font-light md:text-[40px]">{location.heading}</h2>
-          <p className="mt-4 text-base leading-[1.6] text-leaf/75 md:text-[17px]">{location.text}</p>
-          <p className="mt-5 flex items-center gap-2.5 text-base font-semibold">
+        <div className="mt-3 rounded-tile bg-white p-5 md:absolute md:top-8 md:left-8 md:mt-0 md:w-[400px] md:p-8 lg:top-10 lg:left-10 lg:w-[440px] lg:p-10">
+          <h2 className="font-display text-[26px] leading-[1.12] font-light md:text-[34px] lg:text-[40px]">{location.heading}</h2>
+          <p className="mt-3 text-[15px] leading-[1.6] text-leaf/75 md:mt-4 md:text-base lg:text-[17px]">{location.text}</p>
+          <p className="mt-4 flex items-center gap-2.5 text-[15px] font-semibold md:mt-5 md:text-base">
             <MapPin size={20} className="text-bougainvillea" aria-hidden /> {site.location}
           </p>
-          <ButtonLink href={site.map.directionsUrl} external className="mt-6 max-md:w-full">
+          <ButtonLink href={site.map.directionsUrl} external className="mt-5 max-md:w-full md:mt-6">
             Get directions <ArrowUpRight size={18} aria-hidden />
           </ButtonLink>
         </div>

@@ -69,14 +69,16 @@ export function EnquiryForm() {
     }
   }
 
-  const field = (name: keyof Errors | string) =>
+  // Inputs keep 16px text so phones do not zoom in on focus.
+  const field = (name: keyof Errors | string, tall = false) =>
     clsx(
-      "h-[54px] w-full rounded-field border bg-white px-5 text-base text-leaf outline-none transition-colors placeholder:text-leaf/40 focus:border-leaf focus:ring-1 focus:ring-leaf",
+      tall ? "min-h-28 py-3.5" : "h-12 md:h-[54px]",
+      "w-full rounded-field border bg-white px-4 text-base md:px-5 text-leaf outline-none transition-colors placeholder:text-leaf/40 focus:border-leaf focus:ring-1 focus:ring-leaf",
       errors[name as keyof Errors] ? "border-bougainvillea" : "border-transparent",
     );
 
   return (
-    <div className="on-light rounded-tile bg-wash p-5 text-leaf md:p-9" aria-live="polite">
+    <div className="on-light rounded-tile bg-wash p-4 text-leaf md:p-8 lg:p-9" aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <motion.div
@@ -93,7 +95,7 @@ export function EnquiryForm() {
             exit={{ opacity: 0 }}
             onSubmit={onSubmit}
             noValidate
-            className="grid gap-[18px] md:grid-cols-2"
+            className="grid gap-4 md:grid-cols-2 md:gap-[18px]"
           >
             {/* Honeypot spam trap for Web3Forms */}
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
@@ -117,10 +119,10 @@ export function EnquiryForm() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown size={18} className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-leaf/60" aria-hidden />
+                <ChevronDown size={18} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-leaf/60 md:right-5" aria-hidden />
               </div>
             </Field>
-            <div className="col-span-2 grid grid-cols-2 gap-3 md:gap-[18px]">
+            <div className="col-span-2 grid gap-4 sm:grid-cols-2 sm:gap-3 md:gap-[18px]">
               <Field id={`${id}-in`} label="Check-in">
                 <DateInput id={`${id}-in`} name="check_in" className={field("check_in")} />
               </Field>
@@ -134,14 +136,14 @@ export function EnquiryForm() {
                 name="message"
                 rows={4}
                 placeholder="The occasion, questions, anything we should know"
-                className={clsx(field("message"), "h-28 resize-none py-4")}
+                className={clsx(field("message", true), "resize-none")}
               />
             </Field>
 
             <button
               type="submit"
               disabled={status === "sending"}
-              className="col-span-2 flex h-[60px] items-center justify-center gap-2.5 rounded-button bg-leaf text-[17px] font-bold text-white transition-colors hover:bg-olive disabled:cursor-wait"
+              className="col-span-2 flex h-14 items-center justify-center gap-2.5 rounded-button bg-leaf text-base font-bold md:h-[60px] md:text-[17px] text-white transition-colors hover:bg-olive disabled:cursor-wait"
             >
               {status === "sending" ? (
                 <>
@@ -187,7 +189,7 @@ function Field({
   const errorId = `${id}-error`;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-[13px] font-semibold">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-semibold md:mb-2">
         {label}
       </label>
       {children}
@@ -203,8 +205,8 @@ function Field({
 function DateInput({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="relative">
-      <input type="date" {...props} className={clsx(className, "pr-12 [&::-webkit-calendar-picker-indicator]:opacity-0")} />
-      <CalendarDays size={18} className="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2 text-leaf/60" aria-hidden />
+      <input type="date" {...props} className={clsx(className, "pr-10 md:pr-12 [&::-webkit-calendar-picker-indicator]:opacity-0")} />
+      <CalendarDays size={18} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-leaf/60 md:right-5" aria-hidden />
     </div>
   );
 }

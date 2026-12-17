@@ -6,7 +6,7 @@ const tones = {
   leaf: "on-dark bg-leaf text-white",
 } as const;
 
-/** Page section: 1200px content, 128px vertical padding on desktop, 64px on phones. */
+/** Page section: 1200px content; vertical padding 56px on phones, 80px on tablets, 128px on desktop. */
 export function Section({
   id,
   tone = "wash",
@@ -21,7 +21,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={clsx("px-5 py-16 md:px-10 md:py-32", tones[tone], className)}>
+    <section id={id} className={clsx("px-5 py-14 md:px-10 md:py-20 lg:py-32", tones[tone], className)}>
       <div className={clsx("mx-auto max-w-[1200px]", innerClassName)}>{children}</div>
     </section>
   );

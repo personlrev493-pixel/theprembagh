@@ -1,7 +1,7 @@
 # Farmhouse photos
 
-Drop each photo here with exactly this file name, then set `ready: true`
-for that slot in `src/content/photos.ts`. Until then the site shows a
+Drop each photo here with exactly this file name, then add its id to the `ready` set
+in `src/content/photos.ts`. Until then the site shows a
 labelled placeholder.
 
 Use JPG or WebP, landscape at least 2400px wide for the hero (P01–P03),
@@ -16,7 +16,6 @@ Use JPG or WebP, landscape at least 2400px wide for the hero (P01–P03),
 | P05 | p05-jacuzzi.jpg | Jacuzzi | Highlights, gallery |
 | P06 | p06-rain-dance.jpg | Rain dance area (ideally in use) | Highlights |
 | P07 | p07-organic-farm.jpg | Organic vegetable farm beds | Highlights, gallery |
-| P08 | p08-outdoor-dining.jpg | Outdoor dining area, table set | Highlights, gallery |
 | P09 | p09-projector-room.jpg | Projector room, screen on, lights low | Highlights |
 | P10 | p10-bedroom-1.jpg | Bedroom 1, king bed + TV in frame | Rooms |
 | P11 | p11-bedroom-2.jpg | Bedroom 2, king bed + TV in frame | Rooms, gallery |
@@ -27,6 +26,13 @@ Use JPG or WebP, landscape at least 2400px wide for the hero (P01–P03),
 | P16 | p16-garden-detail.jpg | Garden detail: flowers, trees, pathways | Story |
 | P17 | p17-evening-lights.jpg | Evening/night shot with lights on | Gallery |
 | P18 | p18-hosts.jpg | Hosts Heena & Manish (optional, with permission) | Story host card |
-| P19 | p19-driveway.jpg | Driveway / parking area | Gallery |
 
 `instagram/` is only for fallback images if the live Instagram feed is not set up.
+
+## Status
+
+P08 (outdoor dining) and P19 (driveway) were dropped: the farmhouse has neither.
+Still missing (placeholder shows): P18 hosts.
+
+Extra slots: P20–P29 (gallery, highlights, lightbox). Spare photos not used by the
+site are kept as `extra-*.jpg`.

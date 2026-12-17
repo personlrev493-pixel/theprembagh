@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
+import dynamic from "next/dynamic";
 import clsx from "clsx";
 import { galleryColumns, photos, type Photo as PhotoType } from "@/content/photos";
 import { gallery } from "@/content/copy";
@@ -11,11 +10,14 @@ import { Section, SectionHeader, SectionHeading } from "@/components/ui/Section"
 import { SwipeRow } from "@/components/ui/SwipeRow";
 import { buttonClasses } from "@/components/ui/Button";
 
+// The lightbox is only needed after a click, so it loads then instead of with the page.
+const Lightbox = dynamic(() => import("./GalleryLightbox"), { ssr: false });
+
 /** Heights per column, as drawn in Figma 16:306. */
 const heights = [
-  ["h-[300px]", "h-[220px]", "h-[200px]"],
-  ["h-[380px]", "h-[360px]"],
-  ["h-[240px]", "h-[280px]", "h-[220px]"],
+  ["h-[300px]", "h-[220px]", "h-[240px]", "h-[220px]"],
+  ["h-[340px]", "h-[260px]", "h-[220px]", "h-[200px]"],
+  ["h-[260px]", "h-[280px]", "h-[220px]", "h-[240px]"],
 ];
 
 /**
@@ -60,27 +62,27 @@ export function Gallery() {
         </button>
       </SectionHeader>
 
-      <div className="mt-8 md:hidden">
+      <div className="mt-6 md:hidden">
         <SwipeRow label="Gallery" itemClassName="w-[calc(100%-58px)]">
-          {galleryColumns.flat().map((p) => tile(p, "h-[340px]"))}
+          {galleryColumns.flat().map((p) => tile(p, "h-[300px]"))}
         </SwipeRow>
       </div>
 
-      <div className="mt-10 hidden gap-5 md:grid md:grid-cols-3">
+      <div className="mt-8 hidden gap-4 md:grid md:grid-cols-3 lg:mt-10 lg:gap-5">
         {galleryColumns.map((col, c) => (
-          <div key={c} className="flex flex-col gap-5">
+          <div key={c} className="flex flex-col gap-4 lg:gap-5">
             {col.map((photo, r) => tile(photo, heights[c][r]))}
           </div>
         ))}
       </div>
 
-      <Lightbox
-        open={index >= 0}
-        index={index}
-        close={() => setIndex(-1)}
-        slides={ready.map((p) => ({ src: p.src, alt: p.alt }))}
-        styles={{ container: { backgroundColor: "var(--color-leaf)" } }}
-      />
+      {index >= 0 && (
+        <Lightbox
+          index={index}
+          close={() => setIndex(-1)}
+          slides={ready.map((p) => ({ src: p.src, alt: p.alt }))}
+        />
+      )}
     </Section>
   );
 }

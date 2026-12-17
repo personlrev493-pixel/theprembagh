@@ -67,7 +67,7 @@ export function Hero() {
           const dir = info.offset.x < 0 ? 1 : -1;
           jump((active + dir + heroSlides.length) % heroSlides.length);
         }}
-        className="relative h-[600px] touch-pan-y overflow-hidden rounded-hero-sm text-white md:h-[min(860px,calc(100svh-40px))] md:min-h-[680px] md:rounded-hero"
+        className="relative h-[min(600px,calc(100svh-156px))] min-h-[480px] touch-pan-y overflow-hidden rounded-hero-sm text-white md:h-[min(860px,calc(100svh-104px))] md:min-h-[620px] lg:h-[min(860px,calc(100svh-40px))] lg:min-h-[680px] md:rounded-hero"
       >
         {/* Slides: the previous one stays underneath while the new one wipes up over it */}
         {prev !== null && (
@@ -88,9 +88,9 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-leaf/80 md:from-leaf/30 md:via-transparent md:via-42% md:to-leaf/72" />
 
         {/* Rating badge, turns slowly (24s) */}
-        <div className="absolute top-4 right-4 grid size-[84px] place-items-center rounded-full bg-haldi text-leaf md:top-[120px] md:right-12 md:size-32">
+        <div className="absolute top-4 right-4 grid size-[76px] place-items-center rounded-full bg-haldi text-leaf md:top-8 md:right-8 md:size-28 lg:top-[120px] lg:right-12 lg:size-32">
           <div className="flex flex-col items-center motion-safe:animate-[spin_24s_linear_infinite]">
-            <span className="font-display text-2xl leading-none font-semibold md:text-[38px]">
+            <span className="font-display text-[22px] leading-none font-semibold md:text-[32px] lg:text-[38px]">
               {site.airbnb.rating.toFixed(1)}
             </span>
             <span className="mt-1 hidden gap-0.5 md:flex" aria-hidden>
@@ -103,7 +103,7 @@ export function Hero() {
         </div>
 
         {/* Copy */}
-        <div className="absolute inset-x-5 bottom-6 md:inset-x-16 md:bottom-16">
+        <div className="absolute inset-x-5 bottom-6 md:inset-x-10 md:bottom-10 lg:inset-x-16 lg:bottom-16">
           <h1 className="type-hero max-w-[900px] max-md:motion-safe:animate-hero-rise">
             {hero.headline.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em] max-md:inline max-md:overflow-visible">
@@ -119,11 +119,11 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-4 max-w-[600px] text-base leading-normal text-white/90 md:mt-7 md:text-[19px] md:leading-[1.6]">
+          <p className="mt-3 max-w-[600px] text-[15px] leading-normal text-white/90 md:mt-5 md:text-[17px] md:leading-[1.6] lg:mt-7 lg:text-[19px]">
             <span className="md:hidden">{hero.sublineShort}</span>
             <span className="hidden md:inline">{hero.subline}</span>
           </p>
-          <div className="mt-7 hidden flex-wrap gap-3 md:flex">
+          <div className="mt-6 hidden flex-wrap gap-3 md:flex lg:mt-7">
             <ButtonLink href="#enquire" variant="haldi" size="lg">
               Check your dates
             </ButtonLink>
@@ -132,8 +132,8 @@ export function Hero() {
             </ButtonLink>
           </div>
 
-          {/* Phone: slide position */}
-          <div className="mt-4 flex gap-1.5 md:hidden" aria-hidden>
+          {/* Phone and tablet: slide position */}
+          <div className="mt-4 flex gap-1.5 md:mt-6 lg:hidden" aria-hidden>
             {heroSlides.map((s, i) => (
               <span
                 key={s.label}
@@ -159,7 +159,7 @@ export function Hero() {
                   i === active ? "border-white" : "border-transparent group-hover:border-white/50",
                 )}
               >
-                <Photo photo={slide.photo} sizes="120px" bare />
+                <Photo photo={slide.photo} sizes="120px" bare decorative />
               </span>
               <span className={clsx("mt-2 block text-[13px] font-medium", i === active ? "text-white" : "text-white/70")}>
                 {slide.label}
