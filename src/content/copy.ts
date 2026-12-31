@@ -30,7 +30,7 @@ export const story = {
   quote: "The property has a beautiful, peaceful ambience that makes you feel relaxed the moment you arrive.",
   quoteBy: "Khushboo, guest in August 2026",
   photos: [photos.P14, photos.P16, photos.P15],
-  hostRole: "Your host and caretaker",
+  hostRole: "Your host and co-founder",
   body:
     "Escape to our spacious farmhouse featuring a large private pool, Jacuzzi, rain dance area, huge garden and an organic vegetable farm. Perfect for large families and groups, it offers 3 spacious bedrooms with TVs, a projector room with sound system for movie nights, a kitchenette with basic essentials, and ample parking. Enjoy nature, comfort, and unforgettable moments all in one place.",
 } as const;

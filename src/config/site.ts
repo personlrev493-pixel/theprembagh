@@ -14,7 +14,7 @@ export const site = {
   checkOut: "11:00 am",
   maxGuests: 8,
 
-  hosts: "Heena and Manish",
+  hosts: "Hina and Rewant Chandra Maurya",
 
   contact: {
     // TODO: WhatsApp Business number, digits only with country code, no "+" or spaces. e.g. "919876543210"

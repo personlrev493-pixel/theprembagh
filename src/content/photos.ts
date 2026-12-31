@@ -54,7 +54,7 @@ export const photos: Record<PhotoId, Photo> = {
   P15: p("P15", "p15-living-area.jpg", "A cosy corner with a sofa and The Prem Bagh sign", "Interior / living-area detail", "Story"),
   P16: p("P16", "p16-garden-detail.jpg", "White daisies and a stone fountain in the garden", "Garden detail - flowers, trees, pathways", "Story, gallery"),
   P17: p("P17", "p17-evening-lights.jpg", "The farmhouse balcony in the evening with the lights on", "Evening/night shot with lights on", "Gallery"),
-  P18: p("P18", "p18-hosts.jpg", "Hosts Heena and Manish", "Hosts Heena & Manish (optional, with permission)", "Story host card"),
+  P18: p("P18", "p18-hosts.jpg", "Hosts Hina and Rewant Chandra Maurya", "Hosts Hina & Rewant Chandra Maurya (optional, with permission)", "Story host card"),
   P20: p("P20", "p20-farm-aerial.jpg", "The farm rows and the pool seen from above", "Extra: farm and pool from above", "Gallery"),
   P21: p("P21", "p21-palm-garden.jpg", "Palm trees in a stone-edged flower bed", "Extra: palm and flower bed", "Gallery"),
   P22: p("P22", "p22-balcony-view.jpg", "The lawn, trees and pool seen from the balcony", "Extra: view from the balcony", "Highlights"),

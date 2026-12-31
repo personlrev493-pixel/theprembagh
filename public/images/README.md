@@ -25,7 +25,7 @@ Use JPG or WebP, landscape at least 2400px wide for the hero (P01–P03),
 | P15 | p15-living-area.jpg | Interior / living-area detail | Story |
 | P16 | p16-garden-detail.jpg | Garden detail: flowers, trees, pathways | Story |
 | P17 | p17-evening-lights.jpg | Evening/night shot with lights on | Gallery |
-| P18 | p18-hosts.jpg | Hosts Heena & Manish (optional, with permission) | Story host card |
+| P18 | p18-hosts.jpg | Hosts Hina & Rewant Chandra Maurya (optional, with permission) | Story host card |
 
 `instagram/` is only for fallback images if the live Instagram feed is not set up.
 

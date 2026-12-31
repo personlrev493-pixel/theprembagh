@@ -104,7 +104,7 @@ export function EnquiryForm() {
               <input id={`${id}-name`} name="name" aria-required="true" autoComplete="name" placeholder="Riya Sharma" className={field("name")} {...errProps(`${id}-name`, errors.name)} />
             </Field>
             <Field id={`${id}-phone`} label="Phone" error={errors.phone} className="max-md:col-span-2">
-              <input id={`${id}-phone`} name="phone" aria-required="true" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" className={field("phone")} {...errProps(`${id}-phone`, errors.phone)} />
+              <input id={`${id}-phone`} name="phone" aria-required="true" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 XXXXX XXXXX" className={field("phone")} {...errProps(`${id}-phone`, errors.phone)} />
             </Field>
             <Field id={`${id}-email`} label="Email" error={errors.email} className="max-md:col-span-2">
               <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="you@example.com" className={field("email")} {...errProps(`${id}-email`, errors.email)} />
